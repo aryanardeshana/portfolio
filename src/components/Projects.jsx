@@ -42,22 +42,6 @@ const projects = [
         tech: ["React", "Node.js", "MongoDB", "Express.js", "REST API"],
         live: "https://online-clipboard.in/",
     },
-    {
-        title: "JR Building",
-        image: jrBuildingImg,
-        description:
-            "Construction company website with responsive design and service showcase.",
-        tech: ["React.js", "Node.js", "Express.js"],
-        live: "https://jrbuilding.in/",
-    },
-    {
-        title: "Madhav Constructions",
-        image: madhavImg,
-        description:
-            "Construction company website with modern UI, responsive design, services, contact forms and admin panel.",
-        tech: ["React.js", "Node.js", "Express.js"],
-        live: "http://madhavconstructions.com/",
-    },
 ];
 
 const cardVariants = {

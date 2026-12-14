@@ -107,7 +107,7 @@ function Contact() {
     const [errors, setErrors] = useState({});
     const [touched, setTouched] = useState({});
     const [focused, setFocused] = useState(null);
-    const [status, setStatus] = useState("idle"); // idle | sending | sent
+    const status = "idle";
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -130,10 +130,8 @@ function Contact() {
         setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-
-        if (status !== "idle") return;
 
         const nextErrors = Object.fromEntries(
             Object.keys(values).map((name) => [
@@ -154,59 +152,7 @@ function Contact() {
 
         if (hasErrors) return;
 
-        console.log("1. Submit clicked");
-        setStatus("sending");
-
-        try {
-            console.log("2. Before fetch");
-
-            console.log("Sending:", values);
-
-            const response = await fetch(
-                "https://madhavconstructions.com/portfolio-api/send-mail.php",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(values),
-                }
-            );
-
-            console.log("3. After fetch");
-            console.log("Response Status:", response.status);
-
-            const data = await response.json();
-
-            console.log("4. Response Data:", data);
-
-            if (data.success) {
-                setStatus("sent");
-
-                setTimeout(() => {
-                    setStatus("idle");
-                    setValues({
-                        name: "",
-                        email: "",
-                        subject: "",
-                        message: "",
-                    });
-
-                    setTouched({});
-                    setErrors({});
-                }, 1800);
-            } else {
-                console.log("5. Backend Error:", data);
-
-                alert(data.message || "Failed to send message");
-                setStatus("idle");
-            }
-        } catch (error) {
-            console.error("6. Fetch Error:", error);
-
-            alert("Failed to send message");
-            setStatus("idle");
-        }
+        window.alert("Email sending is currently disabled.");
     };
 
     return (
